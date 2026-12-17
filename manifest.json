@@ -1,0 +1,9 @@
+{
+  "id": "zzmind",
+  "name": "ZZMind",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.7",
+  "description": "Edit mind maps kept as Markdown lists, and show zzmind code blocks as maps.",
+  "author": "Minoru Furusawa",
+  "isDesktopOnly": true
+}

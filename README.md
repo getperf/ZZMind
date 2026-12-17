@@ -1,0 +1,88 @@
+# ZZMind
+
+A keyboard-first mind map editor. Maps are plain Markdown lists, so they stay readable in any editor and in Obsidian.
+
+![The ZZMind desktop app showing data/sample.md](docs/images/desktop.png)
+
+- **Desktop app** for Windows (Tauri)
+- **Obsidian plugin**: edit map notes, and show `zzmind` code blocks as maps
+
+> Status: 0.1.0, the first release. The desktop app is for Windows only.
+
+## Install
+
+Both come from [Releases](https://github.com/getperf/ZZMind/releases). Each release lists the SHA-256 of its files, to check a download.
+
+**Desktop app**: download `ZZMind_<version>_x64-setup.exe` and run it. It installs for your user, with a ZZMind folder in the Start menu. Windows SmartScreen may warn, since the setup is not signed yet: choose "More info", then "Run anyway". If Windows has no Microsoft Edge WebView2 Runtime, the setup downloads it.
+
+**Obsidian plugin** (desktop Obsidian, 1.5.7 or later): until it is listed in Obsidian's community plugins, install it by hand:
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the release.
+2. Put them in `<vault>/.obsidian/plugins/zzmind/` (make the folder).
+3. In Obsidian: Settings > Community plugins, turn on community plugins, then turn on ZZMind.
+
+Maps are notes with `mindmap` in their front matter; the ribbon's mind map button makes a new one. [Keys](docs/keys.md) lists what the keyboard does.
+
+## Build from source
+
+On Windows, with Node.js; the desktop app also needs Rust and the MSVC build tools. From the repository root:
+
+| | |
+|---|---|
+| `npm install` | once, and after a pull that changes the packages |
+| `npm run dev` | the editor alone in a browser |
+| `npm run dev:desktop` | the desktop app, reloading on changes |
+| `npm run build:desktop` | the Windows setup EXE |
+| `npm run build:obsidian` | the Obsidian plugin's files |
+| `npm run lint:reviewbot` | the lint Obsidian's review runs on the plugin, over the whole repository |
+
+How to set up, build and install each: [desktop app](apps/desktop/README.md), [Obsidian plugin](apps/obsidian/README.md).
+
+## Documents
+
+- [Keys](docs/keys.md)
+- [File format](docs/file-format.md)
+- [Changelog](CHANGELOG.md)
+
+## Repository layout
+
+```
+packages/zzmind/   the editor and its core (document, layout, rendering)
+apps/desktop/      the Windows desktop app (Tauri)
+apps/obsidian/     the Obsidian plugin
+data/              a sample map
+docs/              documents for users
+```
+
+## Privacy
+
+ZZMind does not connect to the internet and collects nothing. Maps are read from and written to the files you choose; the desktop app keeps its settings, unsaved drafts and the list of recent files on your computer.
+
+One exception, at install time only: if Windows has no Microsoft Edge WebView2 Runtime, the desktop setup downloads it from Microsoft.
+
+## Code signing policy
+
+The Windows setup is not signed yet. Until it is, Windows SmartScreen may warn when you run it: choose "More info", then "Run anyway". The SHA-256 of each file is given with its release, to check the download.
+
+The policy for signed releases will be written here.
+
+## License
+
+[MIT](LICENSE). The libraries the apps include are listed with their licenses in [apps/desktop/THIRD_PARTY_NOTICES.md](apps/desktop/THIRD_PARTY_NOTICES.md) and [apps/obsidian/THIRD_PARTY_NOTICES.md](apps/obsidian/THIRD_PARTY_NOTICES.md); the desktop app installs its list next to the program, and the Obsidian plugin carries its list at the top of `main.js`. `npm run notices` writes both lists again after the dependencies change.
+
+---
+
+## 日本語
+
+キーボードで操作するマインドマップのエディターです。マップは Markdown の箇条書きのファイルなので、ほかのエディターや Obsidian でもそのまま読めます。Windows のデスクトップ版と、Obsidian プラグインがあります。最初の版は 0.1.0 です。
+
+![ZZMind のデスクトップ版で data/sample.md を開いたところ](docs/images/desktop-ja.png)
+
+入手は [Releases](https://github.com/getperf/ZZMind/releases) から行います。
+
+- デスクトップ版: `ZZMind_<version>_x64-setup.exe` を実行します。署名していないため、SmartScreen の警告が出たときは「詳細情報」→「実行」を選びます
+- Obsidian プラグイン（デスクトップ版の Obsidian 1.5.7 以降）: コミュニティプラグインに載るまでは、`main.js`・`manifest.json`・`styles.css` を `<vault>/.obsidian/plugins/zzmind/` に置き、設定のコミュニティプラグインで ZZMind をオンにします
+
+ソースからのビルドと起動は「Build from source」の表と、各アプリの README を参照してください。
+
+ZZMind はインターネットに接続せず、情報を収集しません（WebView2 がない Windows では、インストール時だけ Microsoft から取得します）。利用しているライブラリとそのライセンスは、各アプリの THIRD_PARTY_NOTICES.md にあります。

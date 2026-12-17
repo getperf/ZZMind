@@ -1,0 +1,63 @@
+# A version tag (no `v`, e.g. 0.1.0) builds both apps into a draft release: the Windows setup,
+# the Obsidian plugin's three files as Obsidian wants them, and their SHA-256. The notes are the
+# version's section of CHANGELOG.md. Check the draft, then publish it by hand.
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.93.1
+
+      - run: node scripts/check-version.mjs "$TAG"
+
+      - name: Notes from CHANGELOG.md
+        run: |
+          node -e '
+            const text = require("fs").readFileSync("CHANGELOG.md", "utf8");
+            const at = text.indexOf(`\n## ${process.argv[1]}\n`);
+            if (at < 0) { console.error(`CHANGELOG.md has no section ## ${process.argv[1]}`); process.exit(1); }
+            const rest = text.slice(at + 1).split("\n").slice(1).join("\n");
+            const end = rest.search(/^## /m);
+            require("fs").writeFileSync("notes.md", (end < 0 ? rest : rest.slice(0, end)).trim() + "\n");
+          ' "$TAG"
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:desktop
+      - run: npm run build:obsidian
+
+      - name: Collect the files and their SHA-256
+        run: |
+          mkdir release
+          cp "apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ZZMind_${TAG}_x64-setup.exe" release/
+          cp apps/obsidian/dist/main.js apps/obsidian/dist/manifest.json apps/obsidian/dist/styles.css release/
+          (cd release && sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          { echo; echo '## SHA-256'; echo; echo '```'; cat release/SHA256SUMS.txt; echo '```'; } >> notes.md
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" --draft --verify-tag --title "ZZMind $TAG" --notes-file notes.md release/*

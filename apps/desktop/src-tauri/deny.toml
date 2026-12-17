@@ -1,0 +1,37 @@
+# cargo-deny: what the Rust dependencies of the desktop app may be.
+# The license list is the one in scripts/third-party-notices.mjs; keep the two together.
+
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+exclude-dev = true
+
+[licenses]
+allow = [
+  "0BSD",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC0-1.0",
+  "ISC",
+  "MIT",
+  "MIT-0",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+# Unmaintained crates deep in Tauri's tree are reported, not fatal: there is nothing to do here.
+unmaintained = "workspace"

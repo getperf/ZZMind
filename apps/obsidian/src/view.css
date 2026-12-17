@@ -1,0 +1,62 @@
+/* The map fills the view; Obsidian's view padding would leave a frame around it. */
+.zzmind-view.view-content {
+  padding: 0;
+  overflow: hidden;
+}
+.zzmind-root {
+  width: 100%;
+  height: 100%;
+}
+/* A note that is not a map: the reason and the way back, instead of an empty pane. */
+.zzmind-root.zzmind-failure {
+  height: auto;
+  padding: var(--size-4-8, 32px);
+}
+.zzmind-failure-detail {
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+}
+/* A map code block in a note (code-block.ts): the viewer sets its own height. */
+.zzmind-block-map .mindmap-viewer {
+  border-color: var(--background-modifier-border, #d8dde3);
+}
+.zzmind-block-failure p {
+  color: var(--text-error);
+  margin: 0 0 var(--size-4-2, 8px);
+}
+/* 大きく表示 (code-block.ts MapModal): most of the window, the map filling it. */
+.modal.zzmind-modal {
+  width: 95vw;
+  max-width: 95vw;
+  height: 90vh;
+  max-height: 90vh;
+  padding: var(--size-4-8, 32px) var(--size-4-4, 16px) var(--size-4-4, 16px);
+  display: flex;
+  flex-direction: column;
+}
+.zzmind-modal-content {
+  flex: 1;
+  min-height: 0;
+}
+.zzmind-modal-map {
+  height: 100%;
+}
+/* In live preview Obsidian puts its own `</>` (edit the source) at the block's top right: the
+   map's 大きく表示 sits just left of it. Reading view has no `</>`. */
+.markdown-source-view .zzmind-block .mindmap-viewer .viewer-expand {
+  right: 40px;
+}
+
+/* The name asked before a new map is made (new-map.ts). */
+.zzmind-name input[type='text'] {
+  width: 100%;
+}
+.zzmind-name-folder {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.zzmind-name-problem {
+  min-height: 1.5em;
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}

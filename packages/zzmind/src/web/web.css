@@ -1,0 +1,8 @@
+/* Only the standalone web host owns the page. Shared editor CSS never styles body. */
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}

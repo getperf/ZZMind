@@ -1,0 +1,52 @@
+.mindmap-editor .map-context-menu {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--mm-map-bg);
+  border: 1px solid var(--mm-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px var(--mm-shadow);
+  font-size: 13px;
+  cursor: default;
+}
+.mindmap-editor .map-context-menu button {
+  padding: 4px 10px;
+  text-align: left;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mindmap-editor .map-context-menu button:hover:not(:disabled),
+.mindmap-editor .map-context-menu button:focus-visible {
+  background: var(--mm-menu-hover);
+  outline: none;
+}
+.mindmap-editor .map-context-menu button:disabled {
+  color: var(--mm-disabled);
+  cursor: default;
+}
+.mindmap-editor .map-context-menu hr {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--mm-separator);
+}
+.mindmap-editor .map-context-menu .menu-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 10px;
+}
+.mindmap-editor .map-context-menu .menu-row span {
+  flex: 1;
+  white-space: nowrap;
+}
+.mindmap-editor .map-context-menu .menu-row button {
+  min-width: 28px;
+  text-align: center;
+}

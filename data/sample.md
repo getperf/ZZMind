@@ -1,0 +1,50 @@
+---
+mindmap: 1
+---
+
+- Plan a small
+  vegetable
+  garden
+  - Site <!-- mm right -->
+    - Sunlight
+      - At least six hours of direct sun a day
+      - Watch the shadows of the fence and the trees through one whole day before choosing
+    - Soil
+      - Test the pH (6.0 to 7.0 suits most vegetables)
+      - Mix in compost
+    - Water
+      - A tap or a rain barrel within reach
+  - Crops <!-- mm right hl -->
+    - Easy to start
+      - Lettuce
+      - Radishes
+      - Bush beans
+    - Summer
+      - Tomatoes
+      - Zucchini
+      - Peppers
+    - Herbs
+      - Basil
+      - Parsley
+      - Chives
+  - Schedule <!-- mm left -->
+    - Early spring
+      - Order seeds
+      - Start tomatoes and peppers indoors
+    - Late spring
+      - Plant out after the last frost
+      - Sow beans and zucchini
+    - Summer
+      - Water in the morning
+      - Harvest every few days
+    - Autumn <!-- mm fold -->
+      - Pull the spent plants
+      - Sow a cover crop
+      - Note what worked for next year
+  - Budget <!-- mm left -->
+    - Seeds and seedlings
+    - Compost and mulch
+    - Tools
+      - Trowel
+      - Hose
+      - Gloves

@@ -1,0 +1,57 @@
+/* The search box: top centre, where the browser's own find bar would be. */
+.mindmap-editor .search-bar {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid var(--mm-control-border);
+  border-radius: 6px;
+  background: var(--mm-control-bg);
+  box-shadow: 0 2px 8px var(--mm-shadow);
+  color: var(--mm-text);
+  font-size: 13px;
+}
+.mindmap-editor .search-bar input {
+  width: 16em;
+  padding: 3px 6px;
+  border: 1px solid var(--mm-border);
+  border-radius: 4px;
+  background: var(--mm-map-bg);
+  color: var(--mm-text);
+  font: inherit;
+}
+.mindmap-editor .search-bar input:focus {
+  outline: 2px solid var(--mm-focus);
+  outline-offset: -1px;
+}
+.mindmap-editor .search-bar .search-count {
+  min-width: 4em;
+  color: var(--mm-muted);
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+.mindmap-editor .search-bar button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--mm-text);
+  font: inherit;
+  cursor: pointer;
+}
+.mindmap-editor .search-bar button:hover:not(:disabled) {
+  border-color: var(--mm-hover-border);
+  background: var(--mm-hover-bg);
+}
+.mindmap-editor .search-bar button:disabled {
+  color: var(--mm-disabled);
+  cursor: default;
+}

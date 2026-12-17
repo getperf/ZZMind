@@ -1,0 +1,276 @@
+/* The minimal chrome: the map fills the editor, ≡ floats over its corner, one hint line under it. */
+.mindmap-editor {
+  position: relative;
+}
+.mindmap-editor.minimal .map-info {
+  display: none;
+}
+.mindmap-editor kbd {
+  font:
+    11px/1 system-ui,
+    sans-serif;
+  padding: 2px 4px;
+  border: 1px solid var(--mm-control-border);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--mm-surface);
+  color: var(--mm-text);
+  white-space: nowrap;
+}
+
+.mindmap-editor .main-menu {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 16px);
+}
+.mindmap-editor .main-menu-button {
+  padding: 2px 9px;
+  font-size: 17px;
+  line-height: 1.2;
+  background: color-mix(in srgb, var(--mm-map-bg) 90%, transparent);
+}
+.mindmap-editor .main-menu .file-name {
+  font-size: 12px;
+  color: var(--mm-muted);
+  background: color-mix(in srgb, var(--mm-map-bg) 80%, transparent);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.mindmap-editor .main-menu-list {
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 220px;
+}
+.mindmap-editor .main-menu-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  /* The list is as wide as its longest row; no label or key wraps. */
+  white-space: nowrap;
+}
+.mindmap-editor .main-menu-list .menu-access {
+  margin-left: 2px;
+  color: var(--mm-muted);
+}
+/* Submenus: the list opens to the right of its row. */
+.mindmap-editor .main-menu-list .menu-sub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.mindmap-editor .main-menu-list .menu-sub > button[aria-expanded='true'] {
+  background: var(--mm-menu-hover);
+}
+.mindmap-editor .main-menu-list .menu-arrow {
+  color: var(--mm-muted);
+}
+.mindmap-editor .main-menu-sub-list {
+  top: -5px;
+  left: calc(100% + 4px);
+  max-width: 360px;
+}
+.mindmap-editor .main-menu-sub-list .menu-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mindmap-editor .main-menu-list .menu-heading {
+  padding: 4px 10px 2px;
+  font-size: 11px;
+  color: var(--mm-faint);
+}
+
+/* Wrapped items past the first line are clipped, so the lowest priorities drop whole. */
+.mindmap-editor .key-hint-bar {
+  display: flex;
+  gap: 16px;
+  padding: 3px 8px;
+  border-top: 1px solid var(--mm-border);
+  background: var(--mm-bar-bg);
+  font-size: 12px;
+  color: var(--mm-muted);
+  line-height: 20px;
+}
+.mindmap-editor .key-hint-bar p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  height: 20px;
+  margin: 0;
+  overflow: hidden;
+}
+.mindmap-editor .key-hint-bar .hint-keys {
+  flex: 1;
+  min-width: 0;
+}
+.mindmap-editor .key-hint-bar .hint-tail {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+}
+.mindmap-editor .key-hint-bar .hint {
+  white-space: nowrap;
+}
+.mindmap-editor .key-hint-bar .status {
+  color: var(--mm-status);
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.mindmap-editor .key-hint-bar .status:empty {
+  display: none;
+}
+
+.mindmap-editor .adjust-hud {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 24;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--mm-map-bg) 93%, transparent);
+  border: 1px solid var(--mm-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--mm-shadow);
+  font-size: 12px;
+  pointer-events: none;
+}
+.mindmap-editor .hud-name {
+  white-space: nowrap;
+}
+.mindmap-editor .hud-track {
+  position: relative;
+  width: 140px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mm-border);
+}
+.mindmap-editor .hud-middle {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 1px;
+  height: 10px;
+  background: var(--mm-faint);
+}
+.mindmap-editor .hud-thumb {
+  position: absolute;
+  top: -4px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--mm-accent);
+}
+
+.mindmap-editor .shortcut-help {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--mm-map-bg) 95%, transparent);
+  overflow: auto;
+  outline: none;
+  font-size: 12px;
+}
+.mindmap-editor .shortcut-help .help-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+.mindmap-editor .shortcut-help h2 {
+  margin: 8px 0 6px;
+}
+.mindmap-editor .shortcut-help dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 10px;
+}
+.mindmap-editor .shortcut-help dl div {
+  display: contents;
+}
+.mindmap-editor .shortcut-help dd {
+  margin: 0;
+}
+.mindmap-editor .shortcut-help .help-close {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--mm-faint);
+}
+
+/* The files used lately, over the blank map at a plain start. */
+.mindmap-editor .recent-start {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  z-index: 22;
+  transform: translateX(-50%);
+  width: min(480px, calc(100% - 32px));
+  max-height: 50%;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--mm-map-bg) 93%, transparent);
+  border: 1px solid var(--mm-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px var(--mm-shadow);
+  font-size: 13px;
+}
+.mindmap-editor .recent-start header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 6px 2px 12px;
+  font-size: 11px;
+  color: var(--mm-faint);
+}
+.mindmap-editor .recent-start header button {
+  border: none;
+  background: none;
+  font-size: 15px;
+  color: var(--mm-faint);
+  cursor: pointer;
+}
+.mindmap-editor .recent-start ul {
+  margin: 0;
+  padding: 2px 4px 6px;
+  list-style: none;
+  overflow-y: auto;
+}
+.mindmap-editor .recent-start li button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.mindmap-editor .recent-start li button:hover {
+  background: var(--mm-menu-hover);
+}
+.mindmap-editor .recent-start .recent-name {
+  color: var(--mm-text-strong);
+}
+.mindmap-editor .recent-start .recent-folder {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--mm-faint);
+}

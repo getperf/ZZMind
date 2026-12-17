@@ -1,0 +1,156 @@
+/*
+ * The editor's colours: named by what they are for, set once for light
+ * and once for dark. The host marks an ancestor with `data-theme="light|dark"`
+ * (src/settings/theme.ts); with no mark the map is light. Nothing in JS holds a colour, so a
+ * switch between light and dark redraws nothing.
+ */
+.mindmap-editor {
+  --mm-surface: #f5f6f8;
+  --mm-bar-bg: #f7f8fa;
+  --mm-map-bg: #ffffff;
+  --mm-control-bg: #ffffff;
+  --mm-text: #30343a;
+  --mm-text-strong: #2b3540;
+  --mm-muted: #67717c;
+  --mm-faint: #808892;
+  --mm-disabled: #a0a6ad;
+  --mm-border: #d8dde3;
+  --mm-control-border: #bec5ce;
+  --mm-line: #a6a6a6;
+  --mm-root-frame: #777777;
+  --mm-greek: #c9ced6;
+  --mm-hover-bg: #f2f5f8;
+  --mm-hover-border: #c4cbd3;
+  --mm-menu-hover: #e6eef7;
+  --mm-separator: #e3e6ea;
+  --mm-shadow: rgb(0 0 0 / 15%);
+  /* Selection, focus and drop stay the app's own, also in Obsidian (they must not take a theme's
+     accent, which may be close to an emphasis hue). */
+  --mm-accent: #5487bc;
+  --mm-accent-tint: #eaf2fb;
+  --mm-accent-ink: #24486e;
+  --mm-focus: #447fb8;
+  --mm-status: #365e8a;
+  --mm-dirty: #c4572a;
+  --mm-drop: #398557;
+  --mm-drop-tint: #e4f4e9;
+  --mm-drop-fill: #5cb47c;
+  /* Nodes a search found. */
+  --mm-search: #c9a227;
+  --mm-search-tint: #fff4c2;
+  color-scheme: light;
+}
+
+[data-theme='dark'] .mindmap-editor {
+  --mm-surface: #23262b;
+  --mm-bar-bg: #23262b;
+  --mm-map-bg: #1c1e22;
+  --mm-control-bg: #2a2e34;
+  --mm-text: #dcdfe4;
+  --mm-text-strong: #e8eaee;
+  --mm-muted: #9aa3ae;
+  --mm-faint: #858d97;
+  --mm-disabled: #5d646c;
+  --mm-border: #3a4048;
+  --mm-control-border: #4a525c;
+  --mm-line: #6e747c;
+  --mm-root-frame: #9aa0a8;
+  --mm-greek: #444b54;
+  --mm-hover-bg: #282d34;
+  --mm-hover-border: #4c545e;
+  --mm-menu-hover: #2c3a4a;
+  --mm-separator: #363c44;
+  --mm-shadow: rgb(0 0 0 / 45%);
+  --mm-accent: #6f9fd4;
+  --mm-accent-tint: #22344a;
+  --mm-accent-ink: #b9d3f0;
+  --mm-focus: #6f9fd4;
+  --mm-status: #8fb6e0;
+  --mm-dirty: #e08a5f;
+  --mm-drop: #5cb47c;
+  --mm-drop-tint: #1f3a2a;
+  --mm-drop-fill: #3f8f5c;
+  --mm-search: #c9a227;
+  --mm-search-tint: #4a3f14;
+  color-scheme: dark;
+}
+
+/*
+ * In Obsidian, when the map's light or dark is Obsidian's own (always so for 自動), the
+ * surfaces, text and lines take Obsidian's colours, so the map sits in the user's theme. When
+ * the user picked the other one, Obsidian's variables would hold the wrong side: the mark is
+ * then absent and the app's own colours above stay.
+ */
+[data-theme-host='match'] .mindmap-editor {
+  --mm-surface: var(--background-secondary);
+  --mm-bar-bg: var(--background-secondary);
+  --mm-map-bg: var(--background-primary);
+  --mm-control-bg: var(--interactive-normal);
+  --mm-text: var(--text-normal);
+  --mm-text-strong: var(--text-normal);
+  --mm-muted: var(--text-muted);
+  --mm-faint: var(--text-faint);
+  --mm-disabled: var(--text-faint);
+  --mm-border: var(--background-modifier-border);
+  --mm-control-border: var(--background-modifier-border-hover);
+  --mm-line: var(--text-faint);
+  --mm-root-frame: var(--text-muted);
+  --mm-greek: var(--background-modifier-border-hover);
+  --mm-hover-bg: var(--background-modifier-hover);
+  --mm-hover-border: var(--background-modifier-border-hover);
+  --mm-menu-hover: var(--background-modifier-hover);
+  --mm-separator: var(--background-modifier-border);
+}
+
+/* Emphasis (`hl`, render/profile.ts): each hue sets three shades. In dark, the same hue: a deep
+   tint under the text, a lighter ink, a brighter line. */
+.mindmap-editor .node.hue-yellow {
+  --hl-tint: #fff1a8;
+  --hl-strong: #d4a106;
+  --hl-ink: #6b5000;
+}
+.mindmap-editor .node.hue-orange {
+  --hl-tint: #ffe0c2;
+  --hl-strong: #e07b24;
+  --hl-ink: #8f4407;
+}
+.mindmap-editor .node.hue-red {
+  --hl-tint: #fddede;
+  --hl-strong: #d64545;
+  --hl-ink: #9b2222;
+}
+.mindmap-editor .node.hue-blue {
+  --hl-tint: #dbeafc;
+  --hl-strong: #3f7fc6;
+  --hl-ink: #1d4c85;
+}
+.mindmap-editor .node.hue-green {
+  --hl-tint: #dcf2e3;
+  --hl-strong: #3a9a5b;
+  --hl-ink: #1f6237;
+}
+[data-theme='dark'] .mindmap-editor .node.hue-yellow {
+  --hl-tint: #3b3312;
+  --hl-strong: #d9b02b;
+  --hl-ink: #f2d974;
+}
+[data-theme='dark'] .mindmap-editor .node.hue-orange {
+  --hl-tint: #422a14;
+  --hl-strong: #e8893a;
+  --hl-ink: #f7bd87;
+}
+[data-theme='dark'] .mindmap-editor .node.hue-red {
+  --hl-tint: #442223;
+  --hl-strong: #e05a5a;
+  --hl-ink: #f4a5a5;
+}
+[data-theme='dark'] .mindmap-editor .node.hue-blue {
+  --hl-tint: #1d3350;
+  --hl-strong: #5d97d8;
+  --hl-ink: #a9cdf5;
+}
+[data-theme='dark'] .mindmap-editor .node.hue-green {
+  --hl-tint: #1c3826;
+  --hl-strong: #4cb06f;
+  --hl-ink: #9bdcb0;
+}

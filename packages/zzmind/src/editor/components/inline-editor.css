@@ -1,0 +1,19 @@
+/* Inline text editing, kept apart from editor.css so render changes merge without conflicts. */
+.mindmap-editor textarea.inline-editor {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--mm-accent);
+  background: var(--mm-map-bg);
+  color: var(--mm-text);
+  font-family: var(--mm-map-font, 'Meiryo', 'Segoe UI', sans-serif);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  resize: none;
+  cursor: text;
+}

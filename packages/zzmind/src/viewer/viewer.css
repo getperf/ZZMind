@@ -1,0 +1,70 @@
+/* The view-only map in a note: the editor's scene styles, sized
+   by the block instead of the window. */
+.mindmap-editor.mindmap-viewer {
+  display: block;
+  height: 240px;
+  min-height: 0;
+  border: 1px solid var(--mm-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mindmap-editor.mindmap-viewer .map-viewport {
+  height: 100%;
+  min-height: 0;
+  cursor: default;
+}
+.mindmap-editor.mindmap-viewer .map-viewport.active {
+  box-shadow: inset 0 0 0 2px var(--mm-focus);
+  cursor: grab;
+}
+.mindmap-editor.mindmap-viewer .map-viewport.panning {
+  cursor: grabbing;
+}
+.mindmap-editor.mindmap-viewer .node {
+  cursor: inherit;
+}
+/* Nothing to pick: hovering a node shows nothing. Emphasis keeps its own fill, and the
+   cursor of the arrow keys stays drawn under the pointer. */
+.mindmap-editor.mindmap-viewer .node:not(.hl-fill):not(.root):not(.selected):hover > rect {
+  fill: var(--mm-map-bg);
+  stroke: transparent;
+}
+.mindmap-editor.mindmap-viewer .node.root:not(.hl-fill):not(.selected):hover > rect {
+  fill: var(--mm-map-bg);
+  stroke: var(--mm-root-frame);
+}
+/* The key list (?) fills the block, which may be short: it scrolls inside it. */
+.mindmap-editor.mindmap-viewer .shortcut-help {
+  overflow: auto;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+/* In a modal: the container's size, no border of its own. */
+.mindmap-editor.mindmap-viewer.fill {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+/* 大きく表示: top right, shown while the pointer is on the block or the map has focus. */
+.mindmap-editor.mindmap-viewer .viewer-expand {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 25;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--mm-hover-border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mm-map-bg) 92%, transparent);
+  color: var(--mm-text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.mindmap-editor.mindmap-viewer:hover .viewer-expand,
+.mindmap-editor.mindmap-viewer:focus-within .viewer-expand {
+  opacity: 1;
+}

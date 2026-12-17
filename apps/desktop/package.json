@@ -1,0 +1,25 @@
+{
+  "name": "zzmind-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite --config vite.config.ts",
+    "build:web": "vite build --config vite.config.ts",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "build": "tauri build --no-bundle",
+    "build:installer": "tauri build --target x86_64-pc-windows-msvc --config nsis-build.json"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.4",
+    "zzmind": "*"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "@types/node": "26.6.5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "zzmind-obsidian-lint",
+  "private": true,
+  "description": "The Obsidian community plugin scanner's lint, run before a release. Kept out of the workspaces: typescript-eslint needs TypeScript below 6.1, the workspaces use 7.",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "eslint-plugin-obsidianmd": "0.6.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

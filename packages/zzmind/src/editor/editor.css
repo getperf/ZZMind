@@ -1,0 +1,261 @@
+.mindmap-editor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  color: var(--mm-text);
+  background: var(--mm-surface);
+  font:
+    14px 'Meiryo',
+    system-ui,
+    sans-serif;
+}
+
+.mindmap-editor,
+.mindmap-editor * {
+  box-sizing: border-box;
+}
+.mindmap-editor .file-name {
+  font-size: 13px;
+  color: var(--mm-text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mindmap-editor .file-dirty {
+  margin-left: 6px;
+  color: var(--mm-dirty);
+}
+.mindmap-editor h2 {
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+.mindmap-editor button {
+  font: inherit;
+  background: var(--mm-control-bg);
+  border: 1px solid var(--mm-control-border);
+  border-radius: 5px;
+  padding: 6px 9px;
+  color: var(--mm-text);
+}
+.mindmap-editor button {
+  cursor: pointer;
+}
+.mindmap-editor button:hover {
+  background: var(--mm-menu-hover);
+}
+.mindmap-editor button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.mindmap-editor button:focus-visible {
+  outline: 2px solid var(--mm-focus);
+  outline-offset: 2px;
+}
+.mindmap-editor .editor-body {
+  /* The map takes the width, the key hint line a row under it. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  flex: 1;
+  min-height: 0;
+}
+.mindmap-editor .map-viewport {
+  position: relative;
+  overflow: hidden;
+  background: var(--mm-map-bg);
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+  min-height: 300px;
+}
+.mindmap-editor .map-viewport:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--mm-focus);
+}
+.mindmap-editor .map-viewport.panning {
+  cursor: grabbing;
+}
+/* Node drag: the white grab/pointer hands vanish over the white map; the move cursor is dark. */
+.mindmap-editor .map-viewport.dragging,
+.mindmap-editor .map-viewport.dragging * {
+  cursor: move;
+}
+.mindmap-editor .map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.mindmap-editor .edge {
+  fill: none;
+  stroke: var(--mm-line);
+  stroke-width: 1.4;
+}
+.mindmap-editor .node {
+  cursor: pointer;
+}
+.mindmap-editor .node > .greek {
+  fill: var(--mm-greek);
+}
+.mindmap-editor .overlay-labels text {
+  font-family: var(--mm-map-font, 'Meiryo', 'Segoe UI', sans-serif);
+  fill: var(--mm-text);
+  stroke: color-mix(in srgb, var(--mm-map-bg) 92%, transparent);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.mindmap-editor .overlay-labels .label-selection {
+  fill: var(--mm-accent-tint);
+  stroke: var(--mm-accent);
+  stroke-width: 1.5;
+}
+.mindmap-editor .overlay-labels .label-selection.cursor {
+  stroke-width: 3;
+}
+.mindmap-editor .node > .underline {
+  stroke: var(--mm-line);
+  stroke-width: 1.4;
+}
+.mindmap-editor .node > rect {
+  fill: var(--mm-map-bg);
+  fill-opacity: 0.95;
+  stroke: transparent;
+  stroke-width: 1.5;
+}
+.mindmap-editor .node.root > rect {
+  stroke: var(--mm-root-frame);
+}
+.mindmap-editor .node:hover > rect {
+  fill: var(--mm-hover-bg);
+  stroke: var(--mm-hover-border);
+}
+.mindmap-editor .node.search-hit > rect {
+  fill: var(--mm-search-tint);
+  stroke: var(--mm-search);
+}
+.mindmap-editor .node.search-hit > .greek {
+  fill: var(--mm-search);
+}
+.mindmap-editor .node.selected > rect {
+  fill: var(--mm-accent-tint);
+  stroke: var(--mm-accent);
+}
+.mindmap-editor .node.selected.cursor > rect {
+  stroke-width: 3;
+}
+.mindmap-editor .selection-count {
+  /* Top centre: the map info line holds the bottom, the menu the top left. */
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid var(--mm-accent);
+  border-radius: 4px;
+  background: var(--mm-accent-tint);
+  color: var(--mm-accent-ink);
+  font-size: 12px;
+  pointer-events: none;
+}
+.mindmap-editor .node.drop-target > rect {
+  fill: var(--mm-drop-tint);
+  stroke: var(--mm-drop);
+  stroke-width: 2;
+}
+.mindmap-editor .node.dragged {
+  opacity: 0.35;
+}
+.mindmap-editor .drop-slot {
+  pointer-events: none;
+}
+.mindmap-editor .drop-slot > path {
+  fill: none;
+  stroke: var(--mm-drop);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.mindmap-editor .drop-slot > rect {
+  fill: var(--mm-drop-fill);
+  stroke: var(--mm-drop);
+  stroke-width: 1;
+}
+.mindmap-editor .node text {
+  font-size: 16px;
+  font-family: var(--mm-map-font, 'Meiryo', 'Segoe UI', sans-serif);
+  fill: var(--mm-text);
+  pointer-events: none;
+}
+.mindmap-editor .fold {
+  cursor: pointer;
+}
+.mindmap-editor .fold circle {
+  fill: var(--mm-map-bg);
+  stroke: var(--mm-control-border);
+}
+.mindmap-editor .fold text {
+  font: 12px system-ui;
+  fill: var(--mm-text);
+}
+.mindmap-editor .map-info {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--mm-muted);
+  font-size: 11px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--mm-map-bg) 90%, transparent);
+}
+.mindmap-editor textarea {
+  width: 100%;
+  padding: 8px;
+  font:
+    14px/1.5 'Meiryo',
+    system-ui,
+    sans-serif;
+  margin: 8px 0;
+  border: 1px solid var(--mm-control-border);
+  border-radius: 5px;
+  background: var(--mm-control-bg);
+  color: var(--mm-text);
+}
+.mindmap-editor .status {
+  font-size: 12px;
+  color: var(--mm-status);
+}
+
+/* Emphasis (`hl`): the hue sets three shades (theme.css), each part class uses one (render/profile.ts). */
+.mindmap-editor .node.hl-bold text {
+  font-weight: bold;
+}
+.mindmap-editor .node.hl-text text {
+  fill: var(--hl-ink);
+}
+/* The tint stays under hover and selection, which then show by their frame alone. */
+.mindmap-editor .node.hl-fill > rect,
+.mindmap-editor .node.hl-fill:hover > rect,
+.mindmap-editor .node.hl-fill.selected > rect {
+  fill: var(--hl-tint);
+  fill-opacity: 1;
+}
+.mindmap-editor .node.hl-underline > .underline {
+  stroke: var(--hl-strong);
+  stroke-width: 3;
+}
+.mindmap-editor .node.hl-frame:not(.selected) > rect {
+  stroke: var(--hl-strong);
+  stroke-width: 2;
+}
+/* In the overview the bars keep the hue, so emphasized nodes still stand out. */
+.mindmap-editor .node.highlight > .greek {
+  fill: var(--hl-strong);
+}

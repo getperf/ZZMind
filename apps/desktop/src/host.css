@@ -1,0 +1,15 @@
+/* A desktop host owns its window, like the web host owns the page. */
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+/* The page's ground follows the map's light or dark once the host has marked it (Tauri). */
+html[data-theme='light'] {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
