@@ -1,13 +1,17 @@
-# Builds a test MSIX of the desktop app, signed with a self-signed certificate of this PC.
-# Run it in the Visual Studio developer shell (apps/desktop/README.md, Requirements).
-# The package, its public certificate and SHA-256 go to src-tauri/target/msix/<version>/.
+# Builds an MSIX of the desktop app. Run it in the Visual Studio developer shell
+# (apps/desktop/README.md, Requirements).
+# Test (default): signed with a self-signed certificate of this PC; the package, its public
+# certificate and SHA-256 go to src-tauri/target/msix/<version>/.
+# -Store: the identity reserved in Partner Center, unsigned (the Store signs it); the package and
+# its SHA-256 go to src-tauri/target/msix-store/<version>/. Check it with WACK before submitting.
 [CmdletBinding()]
 param(
     # Four parts. Default: package.json's version with .0; raise the last part to update an installed test package.
     [ValidatePattern('^\d+\.\d+\.\d+\.\d+$')][string]$Version,
     [string]$CertificateThumbprint,
     # Package the zzmind.exe already built instead of building it.
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [switch]$Store
 )
 $ErrorActionPreference = 'Stop'
 $desktop = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -30,13 +34,22 @@ $makeappx = Join-Path $sdk.FullName 'x64/makeappx.exe'
 $makepri = Join-Path $sdk.FullName 'x64/makepri.exe'
 $signtool = Join-Path $sdk.FullName 'x64/signtool.exe'
 
-$identityName = 'ZZMind.Preview'
-$publisher = 'CN=ZZMind Development'
-$publisherDisplayName = 'ZZMind Development'
+if ($Store) {
+    if ($Version -notmatch '\.0$') { throw 'A Store package needs the last part 0 (e.g. 0.1.0.0).' }
+    $identityName = 'Getperf.ZZMind'
+    $publisher = 'CN=23AC604C-6803-421F-8152-B36628D2ED05'
+    $publisherDisplayName = 'Getperf'
+} else {
+    $identityName = 'ZZMind.Preview'
+    $publisher = 'CN=ZZMind Development'
+    $publisherDisplayName = 'ZZMind Development'
+}
 
 # The test certificate: made once, kept in CurrentUser/My with a key that cannot leave this PC.
 # Losing it means the next package cannot update the installed one.
-if ($CertificateThumbprint) {
+if ($Store) {
+    $certificate = $null
+} elseif ($CertificateThumbprint) {
     $certificate = Get-Item "Cert:/CurrentUser/My/$CertificateThumbprint"
 } else {
     $certificate = Get-ChildItem Cert:/CurrentUser/My | Where-Object {
@@ -50,7 +63,7 @@ if ($CertificateThumbprint) {
             -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
     }
 }
-if ($certificate.Subject -ne $publisher -or !$certificate.HasPrivateKey -or $certificate.NotAfter -le (Get-Date)) {
+if (!$Store -and ($certificate.Subject -ne $publisher -or !$certificate.HasPrivateKey -or $certificate.NotAfter -le (Get-Date))) {
     throw 'A valid signing certificate matching the manifest Publisher is required.'
 }
 
@@ -67,7 +80,7 @@ if (!(Test-Path $exe)) { throw "No ${exe}: build it, or run without -SkipBuild."
 
 $work = Join-Path $tauri "target/msix-work/$Version/$([guid]::NewGuid().ToString('N'))"
 $stage = Join-Path $work 'stage'
-$output = Join-Path $tauri "target/msix/$Version"
+$output = Join-Path $tauri "target/$(if ($Store) { 'msix-store' } else { 'msix' })/$Version"
 $assets = Join-Path $stage 'Assets'
 New-Item -ItemType Directory -Force $stage, $assets, $output | Out-Null
 Copy-Item $exe $stage
@@ -153,6 +166,14 @@ $packageName = "ZZMind_${Version}_x64.msix"
 $package = Join-Path $output $packageName
 & $makeappx pack /d $stage /p $package /h SHA256 /o
 if ($LASTEXITCODE -ne 0) { throw 'MakeAppx validation or packaging failed.' }
+if ($Store) {
+    $hash = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
+    "$hash  $packageName" | Set-Content (Join-Path $output 'SHA256SUMS.txt') -Encoding UTF8
+    Remove-Item -LiteralPath $work -Recurse -Force
+    Write-Output "Store package (unsigned): $package"
+    Write-Output "SHA256: $hash"
+    return
+}
 & $signtool sign /fd SHA256 /sha1 $certificate.Thumbprint /s My $package
 if ($LASTEXITCODE -ne 0) { throw 'SignTool signing failed.' }
 

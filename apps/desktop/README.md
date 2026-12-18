@@ -56,6 +56,12 @@ Import-Certificate -FilePath .\ZZMind-Test.cer -CertStoreLocation Cert:\LocalMac
 Add-AppxPackage -Path .\ZZMind_<version>_x64.msix
 ```
 
+For the Microsoft Store, `-Store` packages with the identity reserved in Partner Center (`Getperf.ZZMind`) and leaves the package unsigned: the Store signs it. The last part of the version must be 0. It is written to `src-tauri/target/msix-store/<version>/`; check it with the Windows App Certification Kit before submitting, as administrator:
+
+```
+.\apps\desktop\msix\Run-Wack.ps1 -PackagePath <the .msix>
+```
+
 The package needs Windows 11 (it has WebView2). It adds ZZMind to Explorer's "Open with" for `.md` files, without taking the default app, and the command `zzmind`. Settings, recent files and drafts stay in `%LOCALAPPDATA%\net.getperf.zzmind` when that folder is already there from the setup, shared with it; otherwise they go to the package's own folder under `%LOCALAPPDATA%\Packages\`, removed with it.
 
 ## Install
