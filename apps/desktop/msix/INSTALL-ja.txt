@@ -1,0 +1,36 @@
+ZZMind 検証版 MSIX（Windows 11 x64）— 開発者・検証者向け
+
+自己署名の MSIX で、開発中のビルドを検証用 PC に入れる手順です。
+一般の利用者は、GitHub Releases のセットアップ（ZZMind_<版>_x64-setup.exe）を使ってください。
+
+1. このフォルダ全体を検証用 PC へコピーします。
+
+2. 初回のみ、管理者として PowerShell を開き、コピーしたフォルダで実行します。
+   Import-Certificate -FilePath .\ZZMind-Test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+   ZZMind 検証用の公開証明書です。秘密鍵は含みません。
+   拇印と期限は BUILD-INFO.txt、SHA-256 は SHA256SUMS.txt で確認できます。
+
+3. 管理者の PowerShell を閉じ、通常ユーザーで MSIX をダブルクリックしてインストールします。
+   App Installer が使えないときは、通常の PowerShell で実行します。
+   Add-AppxPackage -Path .\ZZMind_<版>_x64.msix
+
+4. スタートメニューから ZZMind を起動し、確かめます。
+   ・マップを開く・保存する（ドキュメント、OneDrive、Obsidian の保管庫）
+   ・最近使ったファイル、アプリの設定が再起動後も残ること
+   ・エクスプローラーで .md を右クリック →「プログラムから開く」→ ZZMind
+   ・ターミナルで zzmind map.md
+   ・新しいウィンドウ、.md ファイルのドロップ
+
+5. 更新は、ZZMind を閉じてから、版の大きい MSIX をインストールします。
+   アンインストールは Windows の設定 → アプリから行います。
+
+注意:
+・設定・最近使ったファイル・下書きの置き場所は、セットアップ版を使ったことがあるかで変わります。
+  - ある（%LOCALAPPDATA%\net.getperf.zzmind がある）: そのフォルダーをセットアップ版と共有します。
+    アンインストールしても残ります。両方を同時に起動すると、後から保存した方の設定が残ります。
+  - ない: パッケージ専用の場所
+    （%LOCALAPPDATA%\Packages\ZZMind.Preview_<ID>\LocalCache\Local\net.getperf.zzmind）に置かれ、
+    アンインストールで消えます。
+  どちらの場合も、マップのファイルは消えません。
+・自己署名の検証用です。証明書にはタイムスタンプがないため、期限前に作り直した MSIX で入れ直してください。
+・不要になったら、証明書を certlm.msc の「信頼されたユーザー」から削除してください。

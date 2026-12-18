@@ -39,6 +39,25 @@ npm run build:desktop
 
 The setup EXE is written to `apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. `cargo test` in `apps/desktop/src-tauri` runs the Rust tests.
 
+## Build a test MSIX
+
+For trying the app as a packaged Windows app (as the Microsoft Store would install it). It needs the Windows SDK (MakeAppx, MakePri, SignTool). In the developer shell, from the repository root:
+
+```
+.\apps\desktop\msix\New-Msix.ps1
+```
+
+It builds `zzmind.exe`, packages it with `apps/desktop/msix/AppxManifest.xml` and signs it with a self-signed certificate, `CN=ZZMind Development`, made in CurrentUser\My the first time and used again after (its key cannot leave this PC: keep it, or the next package cannot update an installed one). The version is `package.json`'s with `.0`; give `-Version 0.1.0.1` and up to update an installed test package. `-SkipBuild` packages the `zzmind.exe` already built.
+
+The package, `ZZMind-Test.cer`, `SHA256SUMS.txt`, `BUILD-INFO.txt` and `INSTALL-ja.txt` (the steps on the test PC) are written to `src-tauri/target/msix/<version>/`. To install: trust the certificate once, as administrator, then install the package as the user:
+
+```
+Import-Certificate -FilePath .\ZZMind-Test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+Add-AppxPackage -Path .\ZZMind_<version>_x64.msix
+```
+
+The package needs Windows 11 (it has WebView2). It adds ZZMind to Explorer's "Open with" for `.md` files, without taking the default app, and the command `zzmind`. Settings, recent files and drafts stay in `%LOCALAPPDATA%\net.getperf.zzmind` when that folder is already there from the setup, shared with it; otherwise they go to the package's own folder under `%LOCALAPPDATA%\Packages\`, removed with it.
+
 ## Install
 
 Run `ZZMind_<version>_x64-setup.exe`. It installs for the current user, with ZZMind in the Start menu; it downloads WebView2 if Windows does not have it. Uninstall from Windows Settings > Apps.
