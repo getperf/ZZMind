@@ -86,7 +86,8 @@ describe('the bundled sample data/sample.md', () => {
       'left',
       'left',
     ]);
-    expect(crops?.highlight).toBe(true);
+    const tomatoes = crops?.children[1]?.children[0];
+    expect(tomatoes?.children.at(-1)?.highlight).toBe(true);
     expect(schedule?.children.at(-1)?.fold).toBe(true);
     expect(serializePersistent(read.root, read.settings, read.style)).toBe(text);
   });

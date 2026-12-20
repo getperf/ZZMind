@@ -9,42 +9,114 @@ mindmap: 1
     - Sunlight
       - At least six hours of direct sun a day
       - Watch the shadows of the fence and the trees through one whole day before choosing
+      - Run the rows north to south, so the tall plants do not shade the short ones for half the day
     - Soil
-      - Test the pH (6.0 to 7.0 suits most vegetables)
-      - Mix in compost
+      - Test
+        - pH 6.0 to 7.0 suits most vegetables
+        - Dig a hole, fill it with water and time it: if it has not drained within a day, the bed needs raising
+      - Improve
+        - Mix in compost
+        - Heavy clay stays cold and wet in spring: work in coarse sand and plenty of organic matter over a few seasons
+        - Mulch to keep the moisture in
     - Water
       - A tap or a rain barrel within reach
-  - Crops <!-- mm right hl -->
+      - A drip line on a timer waters the roots, not the leaves, and keeps going while you are away
+    - Layout
+      - Raised beds
+        - Beds 1.2 m wide, so the middle can be reached from both sides without stepping on the soil
+        - Boards 30 cm deep
+      - Paths
+        - Wide enough for a wheelbarrow
+        - Wood chips keep the weeds down and the mud off your boots
+      - Fence <!-- mm fold -->
+        - Keeps out rabbits
+        - Bury the bottom 20 cm
+  - Crops <!-- mm right -->
     - Easy to start
       - Lettuce
-      - Radishes
+        - Sow every two weeks
+        - Pick the outer leaves and let the heart keep growing: one sowing then lasts for weeks
+      - Radishes <!-- mm hl -->
+        - Ready in four weeks
+        - Sow between slower crops such as parsnips or carrots, and pull them before those need the room
       - Bush beans
+        - No support needed
+        - Pick young and often
     - Summer
       - Tomatoes
+        - Varieties
+          - Cherry
+          - Plum
+          - Beefsteak
+        - Put the stake or cage in at planting: driven in later, it tears the roots
+        - Pinch out the side shoots that grow where a leaf meets the stem, on tall varieties only
+        - Water at the base, never over the leaves, to keep blight away <!-- mm hl -->
       - Zucchini
+        - One or two plants are plenty
+        - Pick at 20 cm: a forgotten one turns into a marrow in a few days and the plant slows down <!-- mm hl -->
       - Peppers
+        - Give them the warmest, most sheltered spot, against a south-facing wall if there is one
+        - Stake when the fruits set <!-- mm hl -->
+      - Cucumbers
+        - Grow them up a trellis
+        - Pick daily in high summer <!-- mm hl -->
+    - Roots
+      - Carrots
+        - Sow thinly in loose, stone-free soil, or the roots fork and twist
+        - Thin to 5 cm apart
+      - Beets
+        - The young leaves are good in salads, cooked like spinach too
+      - Onions <!-- mm hl -->
+        - Plant sets in early spring
     - Herbs
       - Basil
+        - Pinch off the flower buds
       - Parsley
+        - Soak the seeds overnight: parsley can take a month to sprout
       - Chives
+        - Come back every year
+      - Mint
+        - Keep it in a pot sunk into the ground: mint spreads by runners and takes over a bed in one summer
   - Schedule <!-- mm left -->
     - Early spring
       - Order seeds
-      - Start tomatoes and peppers indoors
+      - Start tomatoes and peppers indoors on a warm, bright windowsill, six to eight weeks before the last frost
+      - Prepare the beds
+        - Clear the weeds
+        - Spread compost
     - Late spring
+      - Harden off the seedlings: put them outside for a few hours a day, a little longer each day, for a week
       - Plant out after the last frost
       - Sow beans and zucchini
     - Summer
       - Water in the morning
       - Harvest every few days
+      - Feed the tomatoes every two weeks once the first fruits set, with a feed high in potassium
+      - Watch for pests
+        - Aphids: spray with water
+        - Slugs: go round with a torch at dusk after rain, and leave a board on the soil to catch them by day
+        - Caterpillars: pick by hand
     - Autumn <!-- mm fold -->
       - Pull the spent plants
       - Sow a cover crop
-      - Note what worked for next year
+      - Note what worked, what failed and where each crop grew, so next year's beds can rotate
   - Budget <!-- mm left -->
     - Seeds and seedlings
+      - Seed packets
+      - Tomato and pepper plants from a nursery, if there is no room to raise them indoors
     - Compost and mulch
+      - Bagged compost
+      - Straw
     - Tools
       - Trowel
+      - Hoe
       - Hose
+      - Watering can
       - Gloves
+    - Structures
+      - Untreated lumber for the beds: larch or cedar lasts for years without chemicals
+      - Trellis
+      - Stakes and twine
+    - Water
+      - Rain barrel
+      - Drip kit and timer

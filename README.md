@@ -2,7 +2,11 @@
 
 A keyboard-first mind map editor. Maps are plain Markdown lists, so they stay readable in any editor and in Obsidian.
 
-![The ZZMind desktop app showing data/sample.md](docs/images/desktop.png)
+| The whole map (Shift+Z) | A branch, fitted with Z |
+|---|---|
+| ![The whole of data/sample.md in the ZZMind desktop app](docs/images/desktop.png) | ![The Summer branch of the same map, fitted with Z](docs/images/desktop-zoom.png) |
+
+A large map fits the window whole. Select a branch and press Z to zoom in until its text is readable; Shift+Z shows the whole map again.
 
 - **Desktop app** for Windows (Tauri)
 - **Obsidian plugin**: edit map notes, and show `zzmind` code blocks as maps
@@ -76,7 +80,11 @@ The policy for signed releases will be written here.
 
 キーボードで操作するマインドマップのエディターです。マップは Markdown の箇条書きのファイルなので、ほかのエディターや Obsidian でもそのまま読めます。Windows のデスクトップ版と、Obsidian プラグインがあります。最初の版は 0.1.0 です。
 
-![ZZMind のデスクトップ版で data/sample.md を開いたところ](docs/images/desktop-ja.png)
+| 全体（Shift+Z） | 枝に合わせる（Z） |
+|---|---|
+| ![ZZMind のデスクトップ版で data/sample.md の全体を表示したところ](docs/images/desktop-ja.png) | ![同じマップの Summer の枝を Z で合わせたところ](docs/images/desktop-zoom-ja.png) |
+
+大きなマップも全体をウィンドウに収めます。枝を選んで Z を押すと文字が読める大きさまで寄り、Shift+Z で全体に戻ります。
 
 入手は [Releases](https://github.com/getperf/ZZMind/releases) から行います。
 
