@@ -8,6 +8,21 @@ A keyboard-first mind map editor. Maps are plain Markdown lists, so they stay re
 
 A large map fits the window whole. Select a branch and press Z to zoom in until its text is readable; Shift+Z shows the whole map again.
 
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  A["See the whole map<br>main branch titles as landmarks"] -->|Arrow keys| B["Select near the branch you want"]
+  B -->|Z| C["Zoom in on that branch<br>until its text is readable"]
+  C -->|Arrow keys| D["Read on"]
+  D -->|Shift+Z| A
+  D -->|"Tab, Enter, Shift+Tab: add<br>F2, Ctrl+Enter: edit"| E["Write or fix in place"]
+  E -->|"Enter: confirm / Esc: cancel"| D
+  D -->|"Space, Shift+Space, 1–9"| F["Fold to narrow what is open"]
+  F -->|Z| C
+```
+
+The whole round stays on the keyboard. Changing the view keeps the selection, so the arrow keys go on working; if a view or a fold went wrong, Ctrl+Z takes it back, in the order it happened along with your edits.
+
 - **Desktop app** for Windows (Tauri)
 - **Obsidian plugin**: edit map notes, and show `zzmind` code blocks as maps
 
@@ -85,6 +100,21 @@ The policy for signed releases will be written here.
 | ![ZZMind のデスクトップ版で data/sample.md の全体を表示したところ](docs/images/desktop-ja.png) | ![同じマップの Summer の枝を Z で合わせたところ](docs/images/desktop-zoom-ja.png) |
 
 大きなマップも全体をウィンドウに収めます。枝を選んで Z を押すと文字が読める大きさまで寄り、Shift+Z で全体に戻ります。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  A["マップ全体を見る<br>太い枝の見出しが目印"] -->|矢印キー| B["読みたい枝の近くを選ぶ"]
+  B -->|Z| C["その枝に寄る<br>文字が読める大きさに"]
+  C -->|矢印キー| D["読み進める"]
+  D -->|Shift+Z| A
+  D -->|"Tab・Enter・Shift+Tab：追加<br>F2・Ctrl+Enter：編集"| E["その場で書く・直す"]
+  E -->|"Enter：確定 / Esc：取り消し"| D
+  D -->|"Space・Shift+Space・1〜9"| F["開く枝を絞る"]
+  F -->|Z| C
+```
+
+一巡がキーだけで閉じます。表示を変えても選択はマップに残り、続けて矢印キーで動けます。表示や開閉を間違えたら、Ctrl+Z で編集と起きた順に戻せます。
 
 入手は [Releases](https://github.com/getperf/ZZMind/releases) から行います。
 
