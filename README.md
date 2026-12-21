@@ -26,7 +26,16 @@ The whole round stays on the keyboard. Changing the view keeps the selection, so
 - **Desktop app** for Windows (Tauri)
 - **Obsidian plugin**: edit map notes, and show `zzmind` code blocks as maps
 
-> Status: 0.1.0, the first release. The desktop app is for Windows only.
+> The desktop app is for Windows only; the plugin is for desktop Obsidian.
+
+## In Obsidian
+
+- **Make a map**: the ribbon's mind map button, "New mind map" in a folder's menu, or the command of the same name. The map is an ordinary note, with `mindmap` in its front matter.
+- **Edit it**: the note opens as a map. Tab adds a child, Enter a sibling, F2 edits the text, and the arrow keys move; press `?` for [all the keys](docs/keys.md).
+- **Switch to the text and back**: the commands to open the note as Markdown or as a mind map, also in the note's menu.
+- **Show a map inside another note**: a `zzmind` code block is drawn as a map to look at and fold. The note's text is not changed.
+
+The plugin works on the notes in your vault and does not use the network.
 
 ## Install
 
@@ -93,7 +102,7 @@ The policy for signed releases will be written here.
 
 ## 日本語
 
-キーボードで操作するマインドマップのエディターです。マップは Markdown の箇条書きのファイルなので、ほかのエディターや Obsidian でもそのまま読めます。Windows のデスクトップ版と、Obsidian プラグインがあります。最初の版は 0.1.0 です。
+キーボードで操作するマインドマップのエディターです。マップは Markdown の箇条書きのファイルなので、ほかのエディターや Obsidian でもそのまま読めます。Windows のデスクトップ版と、Obsidian プラグインがあります。
 
 | 全体（Shift+Z） | 枝に合わせる（Z） |
 |---|---|
@@ -115,6 +124,13 @@ flowchart TD
 ```
 
 一巡がキーだけで閉じます。表示を変えても選択はマップに残り、続けて矢印キーで動けます。表示や開閉を間違えたら、Ctrl+Z で編集と起きた順に戻せます。
+
+Obsidian プラグインでは、次のことができます。
+
+- **マップを作る**: リボンのマインドマップのボタン、フォルダーのメニュー、コマンドから作ります。マップは、フロントマターに `mindmap` がある普通のノートです
+- **編集する**: ノートがマップとして開きます。Tab で子、Enter で兄弟を追加し、F2 で文字を編集し、矢印キーで移動します。`?` でキーの一覧が出ます
+- **テキストと切り替える**: コマンドかノートのメニューで、Markdown とマップを切り替えます
+- **ほかのノートにマップを表示する**: `zzmind` のコードブロックが、見て開閉できるマップになります。ノートの文字は変わりません
 
 入手は [Releases](https://github.com/getperf/ZZMind/releases) から行います。
 

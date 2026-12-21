@@ -1,6 +1,6 @@
 {
   "name": "zzmind-workspace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "workspaces": [
@@ -14,6 +14,7 @@
     "test": "npm test -w zzmind",
     "lint:reviewbot": "node scripts/obsidian-lint/run.mjs",
     "format": "npm run format --workspaces --if-present",
+    "build": "npm run build:obsidian",
     "build:desktop": "npm run build:installer -w zzmind-desktop",
     "build:obsidian": "npm run build -w zzmind-obsidian",
     "notices": "node scripts/third-party-notices.mjs",

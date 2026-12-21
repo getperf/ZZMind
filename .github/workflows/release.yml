@@ -9,6 +9,9 @@ on:
 
 permissions:
   contents: write
+  # For the build provenance attestation.
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -61,6 +64,15 @@ jobs:
           cp apps/obsidian/dist/main.js apps/obsidian/dist/manifest.json apps/obsidian/dist/styles.css release/
           (cd release && sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt)
           { echo; echo '## SHA-256'; echo; echo '```'; cat release/SHA256SUMS.txt; echo '```'; } >> notes.md
+
+      - name: Attest where the files were built
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            release/main.js
+            release/manifest.json
+            release/styles.css
+            release/*-setup.exe
 
       - name: Draft release
         env:
