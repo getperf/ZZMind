@@ -30,24 +30,37 @@ The whole round stays on the keyboard. Changing the view keeps the selection, so
 
 ## In Obsidian
 
+| The whole map | A branch, fitted with Z |
+|---|---|
+| ![A map note opened in Obsidian, the whole map in view](docs/images/obsidian.png) | ![The Summer branch of the same map, fitted with Z](docs/images/obsidian-zoom.png) |
+
 - **Make a map**: the ribbon's mind map button, "New mind map" in a folder's menu, or the command of the same name. The map is an ordinary note, with `mindmap` in its front matter.
 - **Edit it**: the note opens as a map. Tab adds a child, Enter a sibling, F2 edits the text, and the arrow keys move; press `?` for [all the keys](docs/keys.md).
 - **Switch to the text and back**: the commands to open the note as Markdown or as a mind map, also in the note's menu.
 - **Show a map inside another note**: a `zzmind` code block is drawn as a map to look at and fold. The note's text is not changed.
 
+![A zzmind code block shown as a map inside a note](docs/images/obsidian-block.png)
+
 The plugin works on the notes in your vault and does not use the network.
 
 ## Install
 
-Both come from [Releases](https://github.com/getperf/ZZMind/releases). Each release lists the SHA-256 of its files, to check a download.
+**Desktop app**: from [Releases](https://github.com/getperf/ZZMind/releases), download `ZZMind_<version>_x64-setup.exe` and run it. It installs for your user, with a ZZMind folder in the Start menu. Windows SmartScreen may warn, since the setup is not signed yet: choose "More info", then "Run anyway". If Windows has no Microsoft Edge WebView2 Runtime, the setup downloads it.
 
-**Desktop app**: download `ZZMind_<version>_x64-setup.exe` and run it. It installs for your user, with a ZZMind folder in the Start menu. Windows SmartScreen may warn, since the setup is not signed yet: choose "More info", then "Run anyway". If Windows has no Microsoft Edge WebView2 Runtime, the setup downloads it.
+**Obsidian plugin** (desktop Obsidian, 1.5.7 or later):
 
-**Obsidian plugin** (desktop Obsidian, 1.5.7 or later): until it is listed in Obsidian's community plugins, install it by hand:
+1. In Obsidian: Settings > Community plugins, and turn on community plugins if they are off.
+2. Select Browse, search for ZZMind, then Install and Enable.
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the release.
+Or open [ZZMind in the community directory](https://community.obsidian.md/plugins/zzmind) and select "Add to Obsidian". Obsidian finds later versions with "Check for updates".
+
+To install it by hand instead:
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [release](https://github.com/getperf/ZZMind/releases).
 2. Put them in `<vault>/.obsidian/plugins/zzmind/` (make the folder).
 3. In Obsidian: Settings > Community plugins, turn on community plugins, then turn on ZZMind.
+
+Each release lists the SHA-256 of its files, to check a download.
 
 Maps are notes with `mindmap` in their front matter; the ribbon's mind map button makes a new one. [Keys](docs/keys.md) lists what the keyboard does.
 
@@ -127,15 +140,22 @@ flowchart TD
 
 Obsidian プラグインでは、次のことができます。
 
+| 全体 | 枝に合わせる（Z） |
+|---|---|
+| ![Obsidian でマップのノートを開き、全体を表示したところ](docs/images/obsidian.png) | ![同じマップの Summer の枝を Z で合わせたところ](docs/images/obsidian-zoom.png) |
+
 - **マップを作る**: リボンのマインドマップのボタン、フォルダーのメニュー、コマンドから作ります。マップは、フロントマターに `mindmap` がある普通のノートです
 - **編集する**: ノートがマップとして開きます。Tab で子、Enter で兄弟を追加し、F2 で文字を編集し、矢印キーで移動します。`?` でキーの一覧が出ます
 - **テキストと切り替える**: コマンドかノートのメニューで、Markdown とマップを切り替えます
 - **ほかのノートにマップを表示する**: `zzmind` のコードブロックが、見て開閉できるマップになります。ノートの文字は変わりません
 
-入手は [Releases](https://github.com/getperf/ZZMind/releases) から行います。
+![ノートの中の zzmind コードブロックがマップになったところ](docs/images/obsidian-block.png)
 
-- デスクトップ版: `ZZMind_<version>_x64-setup.exe` を実行します。署名していないため、SmartScreen の警告が出たときは「詳細情報」→「実行」を選びます
-- Obsidian プラグイン（デスクトップ版の Obsidian 1.5.7 以降）: コミュニティプラグインに載るまでは、`main.js`・`manifest.json`・`styles.css` を `<vault>/.obsidian/plugins/zzmind/` に置き、設定のコミュニティプラグインで ZZMind をオンにします
+インストールの方法は次のとおりです。
+
+- デスクトップ版: [Releases](https://github.com/getperf/ZZMind/releases) の `ZZMind_<version>_x64-setup.exe` を実行します。署名していないため、SmartScreen の警告が出たときは「詳細情報」→「実行」を選びます
+- Obsidian プラグイン（デスクトップ版の Obsidian 1.5.7 以降）: 設定の「コミュニティプラグイン」の「閲覧」で ZZMind を検索し、インストールして有効化します。[コミュニティディレクトリーのページ](https://community.obsidian.md/plugins/zzmind)の「Add to Obsidian」からも入れられます
+  - 手動で入れるときは、Releases の `main.js`・`manifest.json`・`styles.css` を `<vault>/.obsidian/plugins/zzmind/` に置き、設定のコミュニティプラグインで ZZMind をオンにします
 
 ソースからのビルドと起動は「Build from source」の表と、各アプリの README を参照してください。
 
